@@ -1,0 +1,19 @@
+@media print {
+	#app {
+		display: none !important;
+	}
+
+	img {
+		display: inline-block;
+	}
+
+	#print-content {
+		display: block;
+		width: 100%;
+	}
+}
+
+@page {
+	size: 8.5in 11in landscape;
+	margin: 0;
+}

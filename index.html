@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<title>Zine Layout</title>
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<link rel="stylesheet" type="text/css" href="style.css" />
+	<link rel="stylesheet" type="text/css" href="print.css" media="print"/>
+	<link rel="icon" href="favicon.png">
+
+	<script src="main.js" defer></script>
+</head>
+<body>
+	<div id="app">
+		<h1>Zine Layout</h1>
+		<input id="file-upload" type="file" accept="image/png,.png" multiple />
+		<br />
+		<canvas id="preview-canvas" width=220 height=170></canvas>
+		<div id="page-organizer">
+			<ul id="page-list">
+			</ul>
+		</div>
+		<br />
+		<button id="btn-refresh-preview">Refresh Preview</button>
+		<button id="btn-print">Print</button>
+		<!--
+		<iframe id="print-frame">
+`			<!DOCTYPE html>
+		</iframe>
+		-->
+	</div>
+	<div id="print-content">
+	</div>
+</body>
+</html>
