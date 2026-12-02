@@ -6,16 +6,16 @@ const canvas = document.getElementById("preview-canvas");
 const c = canvas.getContext("2d");
 
 function drawPreview() {
-	c.clearRect(0, 0, 220, 170);
+	c.clearRect(0, 0, canvas.width, canvas.height);
 	// if index is out of bounds, return
-	const firstPageIdx = currentPreviewedSpread * 2;
+	const firstPageIdx = currentPreviewedSpread * 2 - 1;
 	const secondPageIdx = firstPageIdx + 1;
 	// if first page in spread in bounds, draw
 	console.log("Drawing pages ", firstPageIdx, " and ", secondPageIdx, " of ", pages.length, ".");
 	if (firstPageIdx > -1 && firstPageIdx < pages.length) {
 		const img = new Image();
 		img.onload = function () {
-			c.drawImage(img, 0, 0, 110, 170);
+			c.drawImage(img, 0, 0, canvas.width / 2, canvas.height);
 			console.log("first page drawn")
 		}
 		img.src = pages[firstPageIdx].data;
@@ -24,7 +24,7 @@ function drawPreview() {
 	if (secondPageIdx > -1 && secondPageIdx < pages.length) {
 		const img = new Image();
 		img.onload = function () {
-			c.drawImage(img, 110, 0, 110, 170);
+			c.drawImage(img, canvas.width / 2, 0, canvas.width / 2, canvas.height);
 			console.log("second page drawn")
 		}
 		img.src = pages[secondPageIdx].data;
@@ -34,7 +34,7 @@ function drawPreview() {
 let currentPreviewedSpread = 0
 
 canvas.onclick = function (e) {
-	if (e.clientX > 110) {
+	if (e.clientX > canvas.width / 2) {
 		currentPreviewedSpread += 1;
 	} else {
 		currentPreviewedSpread -= 1;
@@ -135,17 +135,18 @@ let printContent = document.getElementById("print-content");
 
 document.getElementById("btn-print").onclick = function () {
 	
-	let orderedPageIndexes = []
-	let totalPageCount = Math.ceil(pages.length / 4) * 4
-	console.log(totalPageCount)
+	let totalPageCount = Math.ceil(pages.length / 4) * 4;
 	while (pages.length < totalPageCount) {
 		pages.splice(pages.length - 1, 0, null);
 	}
+
+	let orderedPageIndexes = []
+	
 	for (let s = 0; s < pages.length / 4; s++) {
-		orderedPageIndexes.push(totalPageCount - 2 * s);
+		orderedPageIndexes.push(pages.length - 2 * s);
 		orderedPageIndexes.push(2 * s + 1);
 		orderedPageIndexes.push(2 * s + 2);
-		orderedPageIndexes.push(totalPageCount - 2 * s - 1);
+		orderedPageIndexes.push(pages.length - 2 * s - 1);
 	}
 	console.log(orderedPageIndexes)
 
@@ -155,7 +156,7 @@ document.getElementById("btn-print").onclick = function () {
 		const img = new Image();
 		img.onload = function () {
 			imagesBuilt += 1
-			if (imagesBuild = pages.length) {
+			if (imagesBuild == pages.length) {
 				window.print()
 				window.onafterprint = function() {
 					printContent.replaceChildren()
