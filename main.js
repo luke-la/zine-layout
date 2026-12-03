@@ -156,7 +156,7 @@ document.getElementById("btn-print").onclick = function () {
 		const img = new Image();
 		img.onload = function () {
 			imagesBuilt += 1
-			if (imagesBuild == pages.length) {
+			if (imagesBuilt == pages.length) {
 				window.print()
 				window.onafterprint = function() {
 					printContent.replaceChildren()
