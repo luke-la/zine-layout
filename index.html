@@ -11,23 +11,25 @@
 	<script src="main.js" defer></script>
 </head>
 <body>
-	<div id="app">
-		<canvas id="preview-canvas" width=440 height=340></canvas>
+	<header>
 		<h1>Zine Layout</h1>
-		<input id="file-upload" type="file" accept="image/png, image/jpeg, .png, .jpeg, .jpg" multiple />
-		<br />
-		<div id="page-organizer">
-			<ol id="page-list">
-			</ol>
+	</header>
+	<div id="app">
+		<div id="canvas-container">
+			<p>Print Preview:</p>
+			<canvas id="preview-canvas" width=440 height=340></canvas>
 		</div>
-		<br />
-		<button id="btn-refresh-preview">Refresh Preview</button>
-		<button id="btn-print">Print</button>
-		<!--
-		<iframe id="print-frame">
-`			<!DOCTYPE html>
-		</iframe>
-		-->
+		<div id="customization-container">
+			<label for="file-upload">Upload Page Files (*.png, *.jpeg, *.jpg):</label>
+			<input id="file-upload" type="file" accept="image/png, image/jpeg, .png, .jpeg, .jpg" multiple />
+			<br />
+			<div id="page-organizer">
+				<p>Pages:</p>
+				<ul id="page-list"></ul>
+			</div>
+			<br />
+			<button id="btn-print">Print</button>
+		</div>
 	</div>
 	<div id="print-content">
 	</div>

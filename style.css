@@ -2,6 +2,63 @@ body {
 	margin: 0;
 }
 
+h1 {
+	text-align: center;
+}
+
 #print-content {
 	display: none;
 }
+
+div#app {
+	max-width: 1000px;
+	margin: auto;
+	display: grid;
+	grid-template-columns: min-content auto;
+	gap: 10px;
+	border-radius: 10px;
+
+	background-color: lightgray;
+}
+
+#preview-canvas {
+	background-color: white;
+}
+
+#canvas-container {
+	color: white;
+	background-color: black;
+	padding: 10px;
+	border-radius: 10px;
+}
+
+#page-list {
+	list-style: none;
+	padding: 0;
+	height: 20rem;
+	counter-reset: item;
+	overflow-y: scroll;
+}
+
+#page-list li {
+	padding: 0.25rem;
+	margin: 0.25rem;
+	cursor: pointer;
+	border: 1px dotted black;
+}
+
+.li-file-name {
+	display: inline-block;
+	width: 8rem;
+	overflow: hidden;
+}
+
+#page-list li::before {
+	display: inline-block;
+	content: counter(item);
+	counter-increment: item;
+	width: 2em;
+	text-align: center;
+}
+
+.

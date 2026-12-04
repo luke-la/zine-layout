@@ -34,7 +34,7 @@ function drawPreview() {
 let currentPreviewedSpread = 0
 
 canvas.onclick = function (e) {
-	if (e.clientX > canvas.width / 2) {
+	if (e.clientX - canvas.getBoundingClientRect().left > canvas.width / 2) {
 		currentPreviewedSpread += 1;
 	} else {
 		currentPreviewedSpread -= 1;
@@ -155,8 +155,9 @@ function rebuildPageList() {
 			rebuildPageList();
 		}
 
-		const span = document.createElement("span");
-		span.textContent = pages[i].name;
+		const nameSpan = document.createElement("span");
+		nameSpan.textContent = pages[i].name;
+		nameSpan.classList.add("li-file-name")
 
 		// create tool buttons
 		const btnUp = document.createElement("button");
@@ -186,7 +187,7 @@ function rebuildPageList() {
 		btnRemove.textContent = "Del"
 
 
-		li.append(btnUp, btnDown, span, btnRemove);
+		li.append(btnUp, btnDown, nameSpan, btnRemove);
 		pageListItems.push(li)
 	}
 	pageList.replaceChildren(...pageListItems)
