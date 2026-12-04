@@ -7,6 +7,7 @@ const c = canvas.getContext("2d");
 
 function drawPreview() {
 	c.clearRect(0, 0, canvas.width, canvas.height);
+
 	// if index is out of bounds, return
 	const firstPageIdx = currentPreviewedSpread * 2 - 1;
 	const secondPageIdx = firstPageIdx + 1;
@@ -195,53 +196,75 @@ function rebuildPageList() {
 
 // create print view and print
 
-let printContent = document.getElementById("print-content");
+const printContent = document.getElementById("print-content");
+const numPageMargin = document.getElementById("num-page-margin");
+const numPageGutter = document.getElementById("num-page-gutter");
 
 document.getElementById("btn-print").onclick = function () {
-	printContent.replaceChildren()
+	printContent.replaceChildren();
+
+	window.onafterprint = function() {
+		console.log("Printing!");
+		//printContent.replaceChildren();
+		// clear blank pages created for layout :)
+		for (let i = pages.length; i > -1; i--) {
+			if (pages[i] == null) pages.splice(i, 1);
+		}
+	}
+
+	const margin = numPageMargin.value + "in"
+	const gutter = numPageGutter.value + "in"
+	const pageWidth = (5.5 - numPageMargin.value - numPageGutter.value / 2) + "in"
+	const pageHeight = (8.5 - numPageMargin.value * 2) + "in"
 
 	let totalPageCount = Math.ceil(pages.length / 4) * 4;
 	while (pages.length < totalPageCount) {
 		pages.splice(pages.length - 1, 0, null);
 	}
 
-	let orderedPageIndexes = []
-	
-	for (let s = 0; s < pages.length / 4; s++) {
-		orderedPageIndexes.push(pages.length - 2 * s);
-		orderedPageIndexes.push(2 * s + 1);
-		orderedPageIndexes.push(2 * s + 2);
-		orderedPageIndexes.push(pages.length - 2 * s - 1);
-	}
-	console.log(orderedPageIndexes)
+	let pagesReady = 0
 
-	let imagesBuilt = 0;
-	for (let index of orderedPageIndexes) {
-		console.log(index)
+
+	for (let s = 0; s < pages.length / 4; s++) {
+		// build and add sheet side a
+		const sideA = document.createElement("div");
+		sideA.classList.add("sheet");
+		sideA.append(makePage(pages.length - 2 * s - 1));
+		sideA.append(makePage(2 * s));
+		sideA.style.padding = margin;
+		sideA.style.gap = gutter;
+	
+		// build and add sheet side b
+		const sideB = document.createElement("div")
+		sideB.classList.add("sheet")
+		sideB.append(makePage(2 * s + 1));
+		sideB.append(makePage(pages.length - 2 * s - 2));
+		sideB.style.padding = margin;
+		sideB.style.gap = gutter;
+		
+		printContent.append(sideA, sideB);
+		console.log("Sheet ", s, " added to print content.")
+	}
+
+	function makePage(pageIndex) {
 		const img = new Image();
 		img.onload = function () {
-			imagesBuilt += 1
-			if (imagesBuilt == pages.length) {
-				window.onafterprint = function() {
-					console.log("Printing!");
-					printContent.replaceChildren();
-					// clear blank pages created for layout :)
-					for (let i = pages.length; i > -1; i--) {
-						if (pages[i] == null) pages.splice(i, 1);
-					}
-					print(pages.length)
-				}
+			pagesReady += 1;
+			if (pagesReady == pages.length) {
 				window.print()
 			}
 		}
-		if (pages[index - 1] == null) {
+		if (pages[pageIndex] == null) {
 			img.src = "blank.png"
 		}
 		else { 
-			img.src = pages[index - 1].data;
+			img.src = pages[pageIndex].data;
 		}
-		img.style.width = "5.25in"
-		img.style.margin = "0.125in"
-		printContent.append(img)
+		const imgContainer = document.createElement("div");
+		imgContainer.style.width = pageWidth;
+		imgContainer.style.height = pageHeight;
+		console.log("adding styles", pageWidth, pageHeight);
+		imgContainer.append(img)
+		return imgContainer
 	}
 };
